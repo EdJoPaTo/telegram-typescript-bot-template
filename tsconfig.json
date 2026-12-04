@@ -13,7 +13,7 @@
 		"noUnusedParameters": true,
 		"rewriteRelativeImportExtensions": true,
 		"skipLibCheck": true,
-		"target": "es2025", // Node.js 24
+		"target": "es2025", // Node.js 24 & 26
 		"types": ["node"],
 		"verbatimModuleSyntax": true
 	}
