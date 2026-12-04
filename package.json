@@ -16,7 +16,7 @@
 		"telegram-format": "^3.0.0"
 	},
 	"devDependencies": {
-		"@types/node": "^24.10.1",
+		"@types/node": "^26.6.11",
 		"oxfmt": "^0.75.0",
 		"oxlint": "^1.90.0",
 		"oxlint-tsgolint": "^7.0.2005",
@@ -28,6 +28,6 @@
 		}
 	},
 	"engines": {
-		"node": ">=24"
+		"node": ">=26"
 	}
 }
