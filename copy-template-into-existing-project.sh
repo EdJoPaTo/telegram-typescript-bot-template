@@ -13,7 +13,16 @@ name=$(basename "$PWD")
 templatedir="$(dirname "$0")"
 
 cp -r \
-	"$templatedir/"{package.json,tsconfig.json,.editorconfig,.ox*rc.json,.gitattributes,.github,.gitignore,.dockerignore,Dockerfile} \
+	"$templatedir"/.dockerignore \
+	"$templatedir"/.editorconfig \
+	"$templatedir"/.gitattributes \
+	"$templatedir"/.github \
+	"$templatedir"/.gitignore \
+	"$templatedir"/.ox*rc.json \
+	"$templatedir"/.woodpecker \
+	"$templatedir"/Dockerfile \
+	"$templatedir"/package.json \
+	"$templatedir"/tsconfig.json \
 	.
 rm -f deno.jsonc deno.lock .github/workflows/deno.yml
 

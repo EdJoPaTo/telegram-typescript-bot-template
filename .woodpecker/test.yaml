@@ -1,0 +1,9 @@
+when:
+  - event: push
+
+steps:
+  - name: test
+    image: docker.io/library/node:26-alpine
+    commands:
+      - npm ci
+      - npm test

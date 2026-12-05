@@ -1,0 +1,38 @@
+when:
+  - event: cron
+  - event: manual
+    branch: main
+  - event: push
+    branch: ${CI_REPO_DEFAULT_BRANCH}
+  - event: tag
+    ref: refs/tags/v*
+
+labels:
+  platform: linux/amd64
+
+variables:
+  - &settings
+    repo: codeberg.org/${CI_REPO_OWNER,,}/${CI_REPO_NAME,,}
+    registry: codeberg.org
+    platforms: linux/amd64,linux/arm64/v8
+    username: ${CI_REPO_OWNER}
+    password:
+      from_secret: CODEBERG_PACKAGE_TOKEN
+
+# see https://woodpecker-ci.org/plugins/docker-buildx
+steps:
+  - name: edge
+    image: docker.io/woodpeckerci/plugin-docker-buildx:6
+    settings:
+      <<: *settings
+      tag: edge
+    when:
+      - event: [cron, manual, push]
+
+  - name: latest
+    image: docker.io/woodpeckerci/plugin-docker-buildx:6
+    settings:
+      <<: *settings
+      auto_tag: true
+    when:
+      - event: tag
